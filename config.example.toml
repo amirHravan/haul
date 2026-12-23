@@ -1,0 +1,63 @@
+[downloads]
+directory = "~/Downloads"
+max_concurrent = 3
+connections_per_download = 8
+connection_budget = 0 # 0 uses max_concurrent times connections_per_download
+connections_per_host = 0 # 0 uses the global budget
+adaptive_connections = false
+min_split_size = "8MiB"
+# Aggregate startup rate, e.g. "2MiB/s" or "8Mbps". 0 means unlimited.
+# A saved global default overrides this until you run haul limit --config.
+speed_limit = "0"
+
+[retry]
+max_attempts = 5
+initial_delay = "2s"
+max_delay = "2m"
+
+[playlists]
+default_parallel = 1
+
+[ui]
+layout = "compact" # or spacious
+reduced_motion = false
+theme = "dark"
+transparent_background = true
+refresh_interval = "500ms"
+show_graph = true # Comma then b sets a fixed scale for this session.
+show_pieces = true
+ascii = false
+mouse = false
+
+[desktop]
+tray = true
+notifications = true
+files = true
+failures = true
+disk_alerts = false
+action_alerts = false
+summaries = true
+group_threshold = 5
+quiet_hours = "" # "23:00-07:00"
+
+[keybindings]
+commands = "ctrl+p"
+settings = "," # Then b for bandwidth or c to preview temporary media cleanup.
+media = "m"
+add = "a"
+bulk_add = "A"
+pause_resume = "space"
+select = "v"
+select_all = "V"
+actions = "b"
+search = "/"
+filter = "f"
+
+
+[network]
+connect_timeout = "10s"
+timeout = "60s"
+# proxy_env = "HAUL_PROXY" # HTTP, HTTPS or SOCKS5 URL in the environment
+# origin = "https://files.example.org"
+# [network.header_env]
+# Authorization = "HAUL_AUTHORIZATION" # environment variable with full value

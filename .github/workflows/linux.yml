@@ -1,0 +1,24 @@
+name: Linux
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.5'
+      - run: sudo apt-get update && sudo apt-get install -y aria2 procps libayatana-appindicator3-dev python3-dbus python3-gi dbus-daemon
+      - run: make build
+      - run: make ci
+      - run: python3 tests/cli.py ./bin/haul
+      - run: make test-release
+      - run: make resources | tee resource-samples.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-samples
+          path: resource-samples.log

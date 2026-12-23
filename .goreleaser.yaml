@@ -1,0 +1,32 @@
+version: 2
+project_name: haul
+builds:
+  - main: ./cmd/haul
+    binary: haul
+    env: [CGO_ENABLED=0]
+    goos: [linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath, -buildvcs=false]
+    ldflags:
+      - -s -w -buildid= -X main.version={{.Version}} -X main.revision={{.Commit}}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+archives:
+  - formats: [tar.gz]
+    files: [README.md, config.example.toml, packaging/haul.desktop, internal/desktop/icons/*]
+nfpms:
+  - package_name: haul
+    formats: [deb, rpm]
+    maintainer: Haul contributors <maintainers@example.invalid>
+    description: Keyboard-first persistent download manager
+    dependencies: [aria2]
+    contents:
+      - src: packaging/haul.desktop
+        dst: /usr/share/applications/haul.desktop
+      - src: internal/desktop/icons/haul-tray.png
+        dst: /usr/share/icons/hicolor/64x64/apps/haul-notification.png
+      - src: internal/desktop/icons/haul.svg
+        dst: /usr/share/icons/hicolor/scalable/apps/haul.svg
+      - src: internal/desktop/icons/haul-symbolic.svg
+        dst: /usr/share/icons/hicolor/symbolic/apps/haul-symbolic.svg
+checksum:
+  name_template: SHA256SUMS

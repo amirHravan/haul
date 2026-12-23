@@ -1,0 +1,15 @@
+[Unit]
+Description=Haul download manager
+
+[Service]
+Type=simple
+ExecStart="@HAUL@" daemon
+Environment="PATH=%h/.local/bin:%h/.go/bin:/usr/local/bin:/usr/bin:/bin"
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+KillMode=mixed
+UMask=0077
+
+[Install]
+WantedBy=default.target

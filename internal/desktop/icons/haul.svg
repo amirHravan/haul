@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>Haul</title>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="#101114"/>
+  <path fill="#ECEDEF" d="M12 14H28V25H21L32 36L43 25H36V14H52V50H42V41H22V50H12Z"/>
+</svg>

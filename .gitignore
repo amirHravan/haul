@@ -1,0 +1,17 @@
+/bin/
+/haul
+*.test
+*.prof
+__pycache__/
+
+/dist/
+
+# Local settings, credentials and runtime state
+/.env
+/.env.*
+/config.toml
+/zen-profile
+/cookies.txt
+/haul.db*
+/.haul-*/
+/.superpowers/

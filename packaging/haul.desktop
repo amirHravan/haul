@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Haul
+Comment=Manage downloads
+Terminal=true
+Exec=haul
+Icon=haul
+Categories=Network;FileTransfer;
+Keywords=download;queue;
