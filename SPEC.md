@@ -2,11 +2,11 @@
 
 ## Handoff
 
-**Updated 2026-12-23 · H11 v1.0.0 preparation**
+**Updated 2026-12-23 · H11 local v1.0.0 candidate**
 
-- The Linux implementation through H12 includes verified temporary media cleanup. The last full race suite and isolated cleanup smoke passed.
-- **Next.** Prepare local release documentation, reproducible packages and the branch and tag workflow. Verify the candidate before tagging. Keep publication separate.
-
+- Established `main` and prepared `release/v1.0.0` with Apache-2.0, a [documentation index](docs/README.md), versioned Linux packaging and a [branch and tag workflow](docs/releasing.md). No remote, tag or publication requested at this stage.
+- **Checks.** `go mod verify`, `make test`, `make build`, isolated CLI integration and `make test-release` passed. The native test compared repeat builds and exercised install, a synthetic upgrade and downgrade in a temporary dpkg root. ARM64 cross-compiled. ARM64 runtime, hosted CI and experimental GoReleaser/RPM remain unverified.
+- **Next.** Review the candidate. On approval, fast-forward `main` to the exact tested release commit, verify packages and create the annotated `v1.0.0` tag. Keep remote publication separate.
 - **Fresh-session prompt.** “Read AGENTS.md and the SPEC.md handoff. Continue the highest-priority unfinished work, verify it and update the handoff.”
 
 ## Priority order
@@ -143,7 +143,7 @@ Search and filter use a live picker. Escape restores prior queries and cursor by
 - [x] Offer optional detached GPG signature verification alongside SHA-256. Explain signer trust. When requested, fail closed before publication. Test missing tools, keys, invalid signatures and successful verification.
 - [x] Add version metadata, reproducible release builds, GoReleaser, Linux packages, checksums, install and upgrade instructions, dependency diagnostics and rollback tests. Keep Linux first. Evaluate other platforms separately after isolating systemd, socket and tray assumptions.
 
-Linux release checks use `make test-release` and `python3 tests/cli.py ./bin/haul`. GoReleaser, RPM and arm64 still need a release environment. Replace the example maintainer address before public packaging. Use matching data backups for downgrade because earlier daemons ignore new job fields.
+Linux release checks use `make test-release` and `python3 tests/cli.py ./bin/haul`. Use `VERSION` and `packaging/maintainer` as release inputs. Test arm64 on its target before claiming runtime support. GoReleaser and RPM remain experimental. Use matching data backups for downgrade because earlier daemons ignore new job fields.
 
 ## H12 Optional yt-dlp media downloads
 

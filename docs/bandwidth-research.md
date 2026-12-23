@@ -1,6 +1,6 @@
 # Haul bandwidth and speed history research
 
-Reviewed 2026-12-21. The user confirmed per-file playlist limits on 2026-12-22. The first three priorities are covered by the [bandwidth implementation](../README.md#bandwidth). Items 4–6 remain proposals. The goal is to leave bandwidth available for browsing and calls while showing where Haul's traffic goes.
+Reviewed 2026-12-21. The user confirmed per-file playlist limits on 2026-12-22. The first three priorities are covered by the [bandwidth implementation](settings.md#bandwidth). Items 4–6 remain proposals. The goal is to leave bandwidth available for browsing and calls while showing where Haul's traffic goes.
 
 ## Findings before implementation
 

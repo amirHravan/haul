@@ -11,11 +11,27 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: '1.27.5'
-      - run: sudo apt-get update && sudo apt-get install -y aria2 procps libayatana-appindicator3-dev python3-dbus python3-gi dbus-daemon
+      - run: sudo apt-get update && sudo apt-get install -y aria2 procps fakeroot libayatana-appindicator3-dev python3-dbus python3-gi dbus-daemon
+      - run: go mod verify
       - run: make build
       - run: make ci
       - run: python3 tests/cli.py ./bin/haul
       - run: make test-release
+      - name: Verify version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+      - name: Build tagged Linux packages
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          make release
+          GOARCH=arm64 make release
+          (cd dist && sha256sum -c ./*.sha256)
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: haul-linux-${{ github.ref_name }}
+          path: dist/
+          if-no-files-found: error
       - run: make resources | tee resource-samples.log
         shell: bash
       - uses: actions/upload-artifact@v4

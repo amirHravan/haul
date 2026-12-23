@@ -43,7 +43,9 @@ resources: build
 
 .PHONY: release test-release
 release:
-	sh packaging/release.sh
+	@test -z "$$(git status --porcelain)" || { echo "Commit or set aside local changes before packaging." >&2; exit 1; }
+	python3 tests/docs.py
+	VERSION="$$(cat VERSION)" REVISION="$$(git rev-parse HEAD)" sh packaging/release.sh
 
 test-release:
 	sh packaging/test-release.sh

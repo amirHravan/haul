@@ -12,14 +12,21 @@ builds:
     mod_timestamp: "{{ .CommitTimestamp }}"
 archives:
   - formats: [tar.gz]
-    files: [README.md, config.example.toml, packaging/haul.desktop, internal/desktop/icons/*]
+    files: [README.md, CHANGELOG.md, LICENSE, NOTICE, THIRD_PARTY_NOTICES.txt, VERSION, config.example.toml, packaging/haul.desktop, internal/desktop/icons/*, docs/*.md, SPEC.md]
 nfpms:
   - package_name: haul
     formats: [deb, rpm]
-    maintainer: Haul contributors <maintainers@example.invalid>
+    maintainer: "Amir Hossein Ravan Nakhjavani <amir.h.rnn@gmail.com>"
+    license: Apache-2.0
     description: Keyboard-first persistent download manager
     dependencies: [aria2]
     contents:
+      - src: LICENSE
+        dst: /usr/share/doc/haul/LICENSE
+      - src: NOTICE
+        dst: /usr/share/doc/haul/NOTICE
+      - src: THIRD_PARTY_NOTICES.txt
+        dst: /usr/share/doc/haul/THIRD_PARTY_NOTICES.txt
       - src: packaging/haul.desktop
         dst: /usr/share/applications/haul.desktop
       - src: internal/desktop/icons/haul-tray.png

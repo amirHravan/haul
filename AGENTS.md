@@ -6,8 +6,12 @@ Haul is a Linux-first Go download manager. Running `haul` opens a keyboard-first
 
 1. Read the handoff at the top of [SPEC.md](SPEC.md) and run `git status --short`. Preserve existing work, including untracked files.
 2. Follow the user's current request. For “continue”, start at the first unfinished step of the active item. If none is active, take the highest-priority open item. Read just that section and its dependencies. For example, `awk '/^## / {show = ($2 == "H01")} show' SPEC.md` prints only H01.
-3. Check current behavior against the relevant code and tests. [README.md](README.md) describes shipped behavior and [config.example.toml](config.example.toml) documents settings. SPEC describes future work. No prior chat, external notes or benchmark cache is needed.
+3. Check current behavior against the relevant code and tests. The [user guides](docs/README.md) describe shipped behavior and [config.example.toml](config.example.toml) documents settings. SPEC describes future work. No prior chat, external notes or benchmark cache is needed.
 4. Finish a coherent, testable change. Before handing off or switching context, update the SPEC handoff with the active ID, completed steps, next concrete action, checks actually run and any blocker. Keep it short. Preserve task IDs, check off verified work and advance the pointer. When interrupted, name any unverified changes and the next test to run. Record durable decisions with the relevant item. Replace stale session notes.
+
+## Branches and releases
+
+Follow the [release workflow](docs/releasing.md). Start ordinary changes on a focused branch from `main`. Stabilize a release on `release/vX.Y.Z` and tag the reviewed commit with an annotated `vX.Y.Z` tag when releasing. Keep published tags immutable. Preparing a release and publishing it are separate actions.
 
 ## Where to look
 
